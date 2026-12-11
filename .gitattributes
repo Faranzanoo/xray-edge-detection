@@ -1,0 +1,5 @@
+# Paksa akhir baris LF supaya skrip .sh tidak rusak di Windows (CRLF)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary

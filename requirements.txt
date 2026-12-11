@@ -1,0 +1,5 @@
+numpy>=2.0
+opencv-python-headless>=4.10
+matplotlib>=3.9
+# Pillow ikut terpasang lewat matplotlib; lantai versi ini menutup advisori Pillow 2026 yang diketahui
+pillow>=12.2.0

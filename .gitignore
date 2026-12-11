@@ -1,0 +1,60 @@
+# --- Kredensial dan kunci (project ini tidak memakainya; diblok sebagai pagar pengaman) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.ovpn
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+credentials*.json
+service-account*.json
+service_account*.json
+client_secret*.json
+secrets.*
+secret.*
+.npmrc
+.pypirc
+.netrc
+.htpasswd
+.aws/
+.ssh/
+.gnupg/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# --- Data nyata dan hasil olahan dari data pihak ketiga ---
+data/real/
+data/raw/
+images/
+hasil_xray_edges/
+results/
+*.dcm
+
+# --- Arsip, log, dan database lokal ---
+*.zip
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Cache dan lingkungan Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- Editor dan sistem operasi ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

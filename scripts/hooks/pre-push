@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Hook git otomatis: menjalankan pemeriksaan keamanan; aksi DIBATALKAN bila ada [GAGAL].
+# Aktifkan sekali per salinan repo:  git config core.hooksPath scripts/hooks
+root="$(git rev-parse --show-toplevel)" || exit 1
+out="$(bash "$root/scripts/prepush_check.sh" 2>&1)"
+if [ $? -ne 0 ]; then
+  echo "$out"
+  echo
+  echo "DIBATALKAN oleh hook keamanan. Perbaiki temuan [GAGAL] di atas, lalu ulangi." >&2
+  exit 1
+fi
+echo "[hook] pemeriksaan keamanan: lolos"
