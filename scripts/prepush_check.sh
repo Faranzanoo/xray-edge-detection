@@ -12,6 +12,9 @@ set -u
 EXTRA_PATTERNS=""
 # Email commit wajib berakhiran ini (email privat GitHub):
 NOREPLY_REGEX='@users\.noreply\.github\.com$'
+# Di RIWAYAT commit, dua jenis email lain juga sah: committer bawaan GitHub saat Anda
+# mengedit lewat situs web (noreply@github.com) dan email bot seperti Dependabot (sudah cocok pola di atas).
+HISTORY_OK_REGEX='@users\.noreply\.github\.com$|^noreply@github\.com$'
 # -----------------------------------------------------------------------------
 
 fail=0
@@ -48,9 +51,9 @@ else
   say_fail "user.email ($email) BUKAN email noreply GitHub"
 fi
 if [ "$has_commit" -eq 1 ]; then
-  bad_mail=$(git log --all --format='%ae%n%ce' | sort -u | grep -v '^$' | grep -Ev "$NOREPLY_REGEX" || true)
+  bad_mail=$(git log --all --format='%ae%n%ce' | sort -u | grep -v '^$' | grep -Ev "$HISTORY_OK_REGEX" || true)
   if [ -n "$bad_mail" ]; then say_fail "ada commit dengan email non-noreply:"; echo "$bad_mail" | indent
-  else ok "semua commit memakai email noreply"; fi
+  else ok "semua commit memakai email noreply (termasuk committer GitHub / bot)"; fi
 fi
 if [ "$(git config core.hooksPath || true)" = "scripts/hooks" ]; then
   ok "hook otomatis aktif (core.hooksPath = scripts/hooks)"
